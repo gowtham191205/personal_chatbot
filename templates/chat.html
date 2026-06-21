@@ -2,40 +2,98 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Givi Bot</title>
+    <title>Givi Bot - Chat</title>
     <style>
-        body { font-family: Arial; background: #f0f2f5; padding: 30px; }
-        .chat-container { background: white; max-width: 600px; margin: auto; border-radius: 10px; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h1 { text-align: center; color: #333; }
-        form { display: flex; margin-bottom: 15px; }
-        input[type=text] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
-        button { background: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; margin-left: 5px; }
-        .chat-bubble { margin: 10px 0; padding: 10px 15px; border-radius: 20px; max-width: 70%; }
-        .user { background: #dcf8c6; align-self: flex-end; }
-        .bot { background: #f1f0f0; align-self: flex-start; }
-        .chat-wrapper { display: flex; flex-direction: column; }
-        .footer { text-align: center; margin-top: 20px; }
-        a { text-decoration: none; color: #007bff; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a; 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background: #333;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .bubble {
+            max-width: 60%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 10px;
+            clear: both;
+        }
+        .user {
+            background: #4caf50;
+            color: white;
+            float: right;
+            text-align: right;
+        }
+        .bot {
+            background: #ddd;
+            color: black;
+            float: left;
+            text-align: left;
+        }
+        .input-area {
+            display: flex;
+            padding: 10px;
+            background: white;
+            border-top: 1px solid #ccc;
+        }
+        .input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .input-area button {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .links {
+            text-align: center;
+            padding: 10px;
+            background: #eee;
+        }
+        .links a {
+            margin: 0 10px;
+            color: #333;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
-    <div class="chat-container">
-        <h1>🤖 Givi Bot</h1>
-        <form method="POST">
-            <input type="text" name="question" placeholder="Type your question..." required>
-            <button type="submit">Ask</button>
-        </form>
-
-        {% if question and response %}
-        <div class="chat-wrapper">
-            <div class="chat-bubble user"><strong>You:</strong> {{ question }}</div>
-            <div class="chat-bubble bot"><strong>Bot:</strong> {{ response }}</div>
-        </div>
+    <header>
+        <h2>Givi Bot</h2>
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="GIVI Bot Logo" width="300">
+    </header>
+    <div class="chat-container" id="chat-box">
+        {% if question and answer %}
+            <div class="bubble user">{{ question }}</div>
+            <div class="bubble bot">{{ answer }}</div>
         {% endif %}
-
-        <div class="footer">
-            <a href="/history">View History</a> | <a href="/clear">Clear History</a>
-        </div>
+    </div>
+    <form class="input-area" method="POST">
+        <input type="text" name="question" placeholder="Ask your question..." required>
+        <button type="submit">Send</button>
+    </form>
+    <div class="links">
+        <a href="/history">View History</a>
+        <a href="/clear_history">Clear History</a>
+        <a href="/logout">Logout</a>
     </div>
 </body>
 </html>

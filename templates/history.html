@@ -2,30 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Chat History</title>
+    <title>Chat History - Givi Bot</title>
     <style>
-        body { font-family: Arial; background: #f8f8f8; padding: 20px; }
-        .container { max-width: 700px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h2 { text-align: center; }
-        .history-item { border-bottom: 1px solid #ddd; padding: 10px 0; }
-        .user-q { color: #007bff; }
-        .bot-a { color: #333; margin-left: 10px; }
-        .footer { text-align: center; margin-top: 20px; }
-        a { text-decoration: none; color: #007bff; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        h2 { text-align: center; color: #333; }
+        .history {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+        .item {
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+        .item:last-child { border-bottom: none; }
+        .question { font-weight: bold; color: #007bff; }
+        .answer { color: #333; margin-top: 5px; }
+        .links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .links a {
+            text-decoration: none;
+            margin: 0 10px;
+            color: #007bff;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>📃 Chat History</h2>
-        {% for item in history %}
-        <div class="history-item">
-            <div><strong class="user-q">You:</strong> {{ item.user }}</div>
-            <div><strong class="bot-a">Bot:</strong> {{ item.bot }}</div>
-        </div>
-        {% endfor %}
-        <div class="footer">
-            <a href="/">Back to Chat</a>
-        </div>
+    <h2>Chat History</h2>
+    <div class="history">
+        {% if history %}
+            {% for chat in history %}
+                <div class="item">
+                    <div class="question">Q: {{ chat.question }}</div>
+                    <div class="answer">A: {{ chat.answer }}</div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No chat history available.</p>
+        {% endif %}
+    </div>
+    <div class="links">
+        <a href="/chat">Back to Chat</a>
+        <a href="/clear_history">Clear History</a>
     </div>
 </body>
 </html>

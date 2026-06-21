@@ -1,0 +1,17 @@
+[
+    {
+        "user_email": "gowtham@gmail.com",
+        "question": "hi",
+        "answer": "Hello! How can I assist you today?"
+    },
+    {
+        "user_email": "gowtham@gmail.com",
+        "question": " i want to talk to you",
+        "answer": "Hello! I'm happy to hear that you'd like to talk to me. Is there anything I can help you with today?"
+    },
+    {
+        "user_email": "gowtham@gmail.com",
+        "question": "hi",
+        "answer": "Hi! \ud83d\udc4b It's great to hear from you. What can I do for you today?"
+    }
+]

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Givi Bot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+        h2 { margin-bottom: 20px; color: #333; }
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #11998e;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #0c7a6e; }
+        .link {
+            margin-top: 10px;
+            display: block;
+            color: #11998e;
+            text-decoration: none;
+        }
+        .link:hover { text-decoration: underline; }
+        .message { margin-bottom: 10px; }
+        .message.error { color: red; }
+        .message.success { color: green; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Create Account</h2>
+        {% if message %}
+            <p class="message {% if 'exists' in message %}error{% else %}success{% endif %}">
+                {{ message }}
+            </p>
+        {% endif %}
+        <form method="POST">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" minlength="6" required>
+
+            <!-- Security Question -->
+            <select name="security_question" required>
+                <option value="" disabled selected>Select a security question</option>
+                <option value="What is your pet's name?">What is your pet's name?</option>
+                <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                <option value="What was your first school?">What was your first school?</option>
+                <option value="What is your favorite color?">What is your favorite color?</option>
+            </select>
+
+            <!-- Security Answer -->
+            <input type="text" name="security_answer" placeholder="Answer" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+        <a href="{{ url_for('login') }}" class="link">Already have an account? Login</a>
+    </div>
+</body>
+</html>
